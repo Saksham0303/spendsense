@@ -1,29 +1,68 @@
-
-
-
-import { ListItem, ListItemText, styled, ListItemIcon, } from "@mui/material";
+import { ListItem, ListItemText, styled, IconButton } from "@mui/material";
 import DeleteIcon from '@mui/icons-material/Delete';
 
-const Detail = styled(ListItem)`
-    margin-top: 10px;
+const StyledListItem = styled(ListItem)`
+  margin-bottom: 12px;
+  border-radius: 12px;
+  padding: 16px 20px;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  
+  &:hover {
+    transform: translateX(-8px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  }
 `
-    
+
+const DeleteButton = styled(IconButton)`
+  color: white;
+  transition: all 0.2s ease;
+  
+  &:hover {
+    transform: scale(1.3) rotate(20deg);
+    background: rgba(255, 255, 255, 0.2);
+  }
+`
+
+const TransactionText = styled(ListItemText)`
+  & .MuiListItemText-primary {
+    font-weight: 600;
+    font-size: 16px;
+  }
+`
+
+const AmountText = styled(ListItemText)`
+  text-align: right;
+  
+  & .MuiListItemText-primary {
+    font-weight: 700;
+    font-size: 18px;
+  }
+`
+
 const Transaction = ({ transaction, setTransactions, transactions }) => {
+  const isIncome = transaction.amount > 0;
+  const backgroundColor = isIncome ? '#4caf50' : '#f44336';
 
-    const color = transaction.amount > 0 ? '#50C878' : '#f94449' ; 
+  const deleteTransaction = (id) => {
+    setTransactions(transactions.filter(t => t.id !== id));
+  }
 
-    const deleteTransaction = (id) => {
-        setTransactions(transactions.filter(transaction => transaction.id !== id))
-    }
-    return (
-        <Detail style={{ background: `${color}`, color: '#fff' }}>
-            <ListItemIcon>
-                <DeleteIcon onClick={() => deleteTransaction(transaction.id)}/>
-            </ListItemIcon>
-             <ListItemText>{transaction.text}</ListItemText>
-             <ListItemText>{transaction.amount}</ListItemText>
-        </Detail>
-    );
+  return (
+    <StyledListItem style={{ backgroundColor, color: '#fff' }}>
+      <DeleteButton onClick={() => deleteTransaction(transaction.id)}>
+        <DeleteIcon />
+      </DeleteButton>
+      
+      <TransactionText primary={transaction.text} />
+      
+      <AmountText 
+        primary={`${isIncome ? '+' : ''}₹${Math.abs(transaction.amount)}`} 
+      />
+    </StyledListItem>
+  );
 }
 
 export default Transaction;

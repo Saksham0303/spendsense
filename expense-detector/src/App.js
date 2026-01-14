@@ -1,97 +1,90 @@
-import logo from './logo.svg';
-import './App.css';
-
-
-
 import { useState } from 'react';
-import { Typography, styled, Box,} from '@mui/material';
+import { Typography, styled, Box } from '@mui/material';
 
-//components
+// Components
 import Balance from './components/Balance';
-import Expensecard from './components/ExpenseCard';
-import backgroundImage from './photo/back.jpg';
+import ExpenseCard from './components/ExpenseCard';
 import NewTransactions from './components/NewTransactions';
 import Transactions from './components/Transactions';
 
-const stylee={
-  backgroundImage: `url(${backgroundImage})`,
-  backgroundSize: 'cover',
-  backgroundPosition: 'center',
-}
+const AppContainer = styled(Box)`
+  min-height: 100vh;
+  background-color: #020617;
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.1) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(59, 130, 246, 0.1) 0px, transparent 50%);
+  padding: 60px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+`;
 
-const Header = styled(Typography)`
+const PrimeHeader = styled(Typography)`
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 800;
+  font-size: 3.5rem;
+  letter-spacing: -3px;
+  margin-bottom: 40px;
+  background: linear-gradient(to bottom, #fff 30%, #475569 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.1));
+`;
 
+const MainGrid = styled(Box)`
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 30px;
+  width: 100%;
+  max-width: 1200px;
+  
+  @media (max-width: 968px) {
+    grid-template-columns: 1fr;
+  }
+`;
 
-
-display:flex;
-padding: 5px;
-justify-content: center;
-align-items: center;
-  font-size: 50px; 
-  color: #DD1842;
-  font-family: 'Lobster Two', sans-serif;
-  text decoration: underline;
-  text-transform: uppercase;
-`
-
-const Component = styled(Box)`
-   display: flex;
-    background: linear-gradient(135deg, rgba(255, 255,255, 0.1), rgba(255, 255, 255, 0));
-    backdrop-filter: blur(10px);  
-    -webkit-backdrop-filter: blur(10px);
-    border-radius: 20px;
-    
-    box-shadow: 0 8px 32px 0 rgba(0, 0 , 0, 0.3);
-   width: 800px;
-   padding: 10px;
-   border-radius: 20px;
-  margin: auto;
-   & > div {
-     
-     width: 50%;
-     padding: 10px;
-
-     
-   }
-   @media only screen and (max-width : 880px ){
-      display : flex ;
-      flex-direction : column ;
-      justify-content : center ;
-      align-items : center ;
-      width : 80%
-      height  : 100%;
-   }
-`
+const SectionCard = styled(Box)`
+  background: rgba(15, 23, 42, 0.3);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 32px;
+  padding: 35px;
+  height: fit-content;
+`;
 
 function App() {
-
   const [transactions, setTransactions] = useState([
-    { id: 1, text: 'Momos', amount: -50 },
-    { id: 2, text: 'Salary', amount: 3000 },
-    { id: 3, text: 'Book', amount: -100 },
-    { id: 4, text: 'Bonus', amount: 1500 },
-    { id: 5, text: 'Dominos', amount: -200 },
-    { id: 1, text: 'Dadiji', amount:  500},
+    { id: 1, text: 'Salary', amount: 5000 },
+    { id: 2, text: 'Groceries', amount: -150 },
+    { id: 3, text: 'Netflix', amount: -15 },
   ]);
 
- 
-
   return (
-    <div class ="opacity-50" >
-      <Header>SPEND SENSE</Header>
-    <Box className="App">
-     <Component>
-      <Box>
-        <Balance transactions={transactions} />
-        <Expensecard transactions={transactions} />
-        <NewTransactions setTransactions={setTransactions} />
-      </Box>
-      <Box>
-        <Transactions transactions={transactions} setTransactions={setTransactions} />
-      </Box>
-      </Component>
-    </Box>
-    </div>
+    <AppContainer>
+      <PrimeHeader>SpendSense</PrimeHeader>
+      
+      <MainGrid>
+        {/* Analytics & Entry Side */}
+        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
+          <SectionCard>
+            <Balance transactions={transactions} />
+            <ExpenseCard transactions={transactions} />
+          </SectionCard>
+          
+          <SectionCard>
+            <NewTransactions setTransactions={setTransactions} />
+          </SectionCard>
+        </Box>
+
+        {/* History Side */}
+        <SectionCard sx={{ maxHeight: '750px', overflowY: 'auto' }}>
+          <Typography sx={{ color: '#94a3b8', fontWeight: 800, mb: 3, letterSpacing: 2, fontSize: '0.75rem' }}>
+            TRANSACTION CHRONICLE
+          </Typography>
+          <Transactions transactions={transactions} setTransactions={setTransactions} />
+        </SectionCard>
+      </MainGrid>
+    </AppContainer>
   );
 }
 

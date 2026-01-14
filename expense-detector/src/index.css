@@ -1,69 +1,77 @@
-@import url('https://fonts.googleapis.com/css2?family=Lobster+Two&family=Open+Sans:wght@300;400;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap');
 
 * {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-  margin: 0;
-  font-family: 'Lobster Two', sans-serif;
-font-family: 'Open Sans', sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  background-image:url("https://image.lexica.art/full_jpg/ea95a7ab-7f81-4a5c-8c4e-e1a206c6aadf/") ;
-  background-repeat: no-repeat;
-   background-size: cover;
-   background-attachment: fixed;
-  div {
-    width: 100%;
-    height: 400px;
-    background-image: url('https://image.lexica.art/full_jpg/ea95a7ab-7f81-4a5c-8c4e-e1a206c6aadf/');
-    background-size: 100% 100%;
-  }
+  font-family: 'Inter', sans-serif;
+  background-color: #0f172a;
+  color: #f1f5f9;
+  overflow-x: hidden;
 }
 
-
-
-
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
-}
-h1 {
-  margin: 300px auto;
-  text-align: center;
-  color: white;
-  font-size: 8em;
-  transition: 0.5s;
-  font-family: Arial, Helvetica, sans-serif;
-}
-.opacity-50{
-  width: 100%;
-  height: 100%;
-}
-li{
-  transition: 0.4s ;
-}
-li:hover {
-  transform : scale(1.07);
-  box-shadow: 0 0 5px cyan,
-  0 0 25px cyan, 0 0 50px cyan,
-  0 0 100px cyan, 0 0 200px cyan;
-}
-.css-pf3t4f-MuiTypography-root{
-  
-  border-radius : 10px;
-  padding: 30px ;
-  margin: auto;
-  transition: 1s ;
-
-}
-.css-pf3t4f-MuiTypography-root:hover{
-  box-shadow: 0 0 5px rgb(188, 150, 13),
-  0 0 25px cyan, 0 0 50px rgb(190, 185, 14),
-  0 0 100px rgb(238, 211, 39), 0 0 200px rgb(113, 206, 20);
+/* Glass Card Styling for Components */
+.MuiPaper-root, .MuiCard-root {
+  background: #1e293b !important; /* Solid navy for cards */
+  border: 1px solid #334155 !important;
+  border-radius: 16px !important;
+  color: white !important;
+  transition: transform 0.2s ease;
 }
 
-.MuiInputBase-input span{
-  color: whitesmoke;
+/* Professional Input Fields */
+input, .MuiInputBase-root {
+  background: #0f172a !important;
+  border-radius: 12px !important;
+  color: white !important;
+}
+
+/* Modernized List Items */
+li.MuiListItem-root {
+  background: #1e293b !important;
+  margin-bottom: 12px !important;
+  border-radius: 12px !important;
+  border: 1px solid transparent !important;
+  transition: all 0.2s ease !important;
+}
+
+li.MuiListItem-root:hover {
+  border-color: #10b981 !important;
+  background: #334155 !important;
+  transform: translateX(5px);
+}
+
+/* Primary Action Buttons */
+button.MuiButton-containedPrimary {
+  background: #10b981 !important;
+  text-transform: none !important;
+  font-weight: 600 !important;
+  padding: 10px 24px !important;
+  border-radius: 10px !important;
+}
+
+button.MuiButton-containedPrimary:hover {
+  background: #059669 !important;
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.4) !important;
+}
+
+/* Custom Scrollbar for a sleek look */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #10b981;
 }
